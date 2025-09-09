@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { LuWebhook } from "react-icons/lu"; 
 import { Link } from "react-router";
-import useSignUp from "../hooks/useSignup";
+import useSignUp from "../hooks/useSignUp";
 
 
 const SignUpPage = () => {
