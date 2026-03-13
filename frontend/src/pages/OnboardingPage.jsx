@@ -13,6 +13,7 @@ const OnboardingPage = () => {
   const { authUser } = useAuthUser();
   const queryClient = useQueryClient();
 
+   
   const [formState, setFormState] = useState({
     fullName: authUser?.fullName || "",
     bio: authUser?.bio || "",
@@ -40,13 +41,44 @@ const OnboardingPage = () => {
     onboardingMutation(formState);
   };
 
-  const handleRandomAvatar = () => {
-    const idx = Math.floor(Math.random() * 100) + 1; // 1-100 included
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+  // const handleRandomAvatar = () => {
+  //   const idx = Math.floor(Math.random() * 100) + 1; // 1-100 included
+  //   const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
 
-    setFormState({ ...formState, profilePic: randomAvatar });
-    toast.success("Random profile picture generated!");
-  };
+  //   setFormState({ ...formState, profilePic: randomAvatar });
+  //   toast.success("Random profile picture generated!");
+  // };
+
+  const BOY_AVATARS = [
+  "https://i.pravatar.cc/300?img=12",
+  "https://i.pravatar.cc/300?img=14",
+  "https://i.pravatar.cc/300?img=15",
+  "https://i.pravatar.cc/300?img=18",
+  "https://i.pravatar.cc/300?img=19",
+  "https://i.pravatar.cc/300?img=20",
+];
+
+const GIRL_AVATARS = [
+  "https://i.pravatar.cc/300?img=5",
+  "https://i.pravatar.cc/300?img=9",
+  "https://i.pravatar.cc/300?img=10",
+  "https://i.pravatar.cc/300?img=23",
+  "https://i.pravatar.cc/300?img=24",
+  "https://i.pravatar.cc/300?img=25",
+];
+
+const ALL_AVATARS = [...BOY_AVATARS, ...GIRL_AVATARS];
+
+const handleRandomAvatar = () => {
+  const idx = Math.floor(Math.random() * ALL_AVATARS.length);
+
+  setFormState((prev) => ({
+    ...prev,
+    profilePic: ALL_AVATARS[idx],
+  }));
+
+  toast.success("Random profile picture generated!");
+};
 
   return (
     <div className="min-h-screen bg-base-100 flex items-center justify-center p-4">
