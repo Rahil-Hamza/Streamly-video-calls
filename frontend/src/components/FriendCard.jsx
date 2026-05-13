@@ -13,12 +13,14 @@ const FriendCard = ({ friend }) => {
           <h3 className="font-semibold truncate">{friend.fullName}</h3>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mb-3">
-          <span className="badge badge-secondary text-xs">
+        {/* <div className="flex flex-wrap gap-1.5 mb-3"> */}
+        <div className="flex gap-1.5 mb-3 overflow-hidden">
+          <span className="badge badge-secondary text-xs truncate">
             {getLanguageFlag(friend.nativeLanguage)}
             Native: {friend.nativeLanguage}
           </span>
-          <span className="badge badge-outline text-xs">
+          {/* <span className="badge badge-outline text-xs"> */}
+          <span className="badge badge-outline text-xs truncate">
             {getLanguageFlag(friend.learningLanguage)}
             Learning: {friend.learningLanguage}
           </span>
