@@ -9,6 +9,8 @@ import { LoaderIcon, MapPinIcon, ShuffleIcon } from "lucide-react";
 import { LuWebhook } from "react-icons/lu";
 import { LANGUAGES } from "../constants";
 
+import AvatarSelector from "../components/AvatarSelector";
+
 const OnboardingPage = () => {
   const { authUser } = useAuthUser();
   const queryClient = useQueryClient();
@@ -115,13 +117,18 @@ const handleRandomAvatar = () => {
               </div>
 
               {/* Generate Random Avatar BTN */}
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <button type="button" onClick={handleRandomAvatar} className="btn btn-accent">
                   <ShuffleIcon className="size-4 mr-2" />
                   Generate Random Avatar
                 </button>
-              </div>
-            </div>
+              </div>*/}
+            <AvatarSelector
+  
+  setFormState={setFormState}
+  formState={formState}
+/>
+            </div> 
 
             {/* FULL NAME */}
             <div className="form-control">
@@ -195,6 +202,7 @@ const handleRandomAvatar = () => {
               </div>
             </div>
 
+          
             {/* LOCATION */}
             <div className="form-control">
               <label className="label">
