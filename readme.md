@@ -106,14 +106,5 @@ npm run dev
 
 ---
 
-## 🧪 Notes
 
-- Make sure MongoDB is running (locally or via cloud) before starting the backend.
-- If you change the backend port, update the frontend API base URL accordingly.
-- Keep your `.env` files out of version control (add them to `.gitignore`).
 
----
-
-## 📄 License
-
-This project is open source and available under the MIT License.
