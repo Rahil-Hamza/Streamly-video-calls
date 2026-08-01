@@ -15,6 +15,11 @@ export const THEMES = [
     colors: ["#f5f5f4", "#65c3c8", "#ef9fbc", "#291334"],
   },
   {
+    name: "prime",
+    label: "Prime",
+    colors: ["#14110D", "#C9973D", "#4A311F", "#F7E7C3"],
+  },
+  {
     name: "forest",
     label: "Forest",
     colors: ["#1f1d1d", "#3ebc96", "#70c217", "#e2e8f0"],
@@ -162,22 +167,24 @@ export const THEMES = [
   },
 ];
 
-export const LANGUAGES = [
-  "English",
-  "Spanish",
-  "French",
-  "German",
-  "Mandarin",
-  "Japanese",
-  "Korean",
-  "Hindi",
-  "Russian",
-  "Portuguese",
-  "Arabic",
-  "Italian",
-  "Turkish",
-  "Dutch",
-];
+export const primeTheme = {
+  primary: "#C9973D",
+  "primary-content": "#14110D",
+  secondary: "#4A311F",
+  "secondary-content": "#F7E7C3",
+  accent: "#F5D28B",
+  "accent-content": "#14110D",
+  neutral: "#22170F",
+  "neutral-content": "#F7E7C3",
+  "base-100": "#14110D",
+  "base-200": "#231B13",
+  "base-300": "#4A311F",
+  "base-content": "#F7E7C3",
+  info: "#5A67D8",
+  success: "#67C587",
+  warning: "#D8AA54",
+  error: "#D86464",
+};
 
 export const LANGUAGE_TO_FLAG = {
   english: "gb",
@@ -195,3 +202,21 @@ export const LANGUAGE_TO_FLAG = {
   turkish: "tr",
   dutch: "nl",
 };
+
+export const LANGUAGES = [
+  "English",
+  "Spanish",
+  "French",
+  "German",
+  "Mandarin",
+  "Japanese",
+  "Korean",
+  "Hindi",
+  "Russian",
+  "Portuguese",
+  "Arabic",
+  "Italian",
+  "Turkish",
+  "Dutch",
+];
+
