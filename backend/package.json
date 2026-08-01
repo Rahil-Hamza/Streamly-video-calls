@@ -21,5 +21,8 @@
     "mongoose": "^8.13.2",
     "stream-chat": "^8.60.0",
     "streamly": "file:.."
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

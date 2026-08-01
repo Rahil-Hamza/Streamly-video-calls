@@ -9,14 +9,16 @@ import chatRoutes from "./routes/chat.route.js";
 import cors from "cors";
 import path from "path";
 
-// dotenv.config({ path: path.join(__dirname, "..", ".env") });
+const __dirname = path.resolve();
+dotenv.config({ path: path.join(__dirname, ".env") });
 
 import { connectDB } from "./lib/db.js";
 
-const app = express();
-const PORT = process.env.PORT;
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
-const __dirname = path.resolve();
+const app = express();
+const PORT = process.env.PORT || 5001;
 
 app.use(
   cors({
@@ -40,7 +42,16 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-  connectDB();
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start backend:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
